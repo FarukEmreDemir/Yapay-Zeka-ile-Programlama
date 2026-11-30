@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Elektronik - En İyi Teknoloji Mağazası</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-color: #0f172a; --accent-color: #00f5d4; }
+        body { background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background-color: var(--primary-color); }
+        .navbar-brand, .nav-link { color: #fff !important; }
+        .nav-link:hover { color: var(--accent-color) !important; }
+        .hero-section { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; padding: 80px 0; }
+        .card { transition: transform 0.2s, box-shadow 0.2s; border: none; border-radius: 12px; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .badge-discount { background-color: #ef4444; }
+        .btn-accent { background-color: var(--accent-color); color: var(--primary-color); font-weight: bold; }
+        .btn-accent:hover { background-color: #0de0bf; color: var(--primary-color); }
+        footer { background-color: var(--primary-color); color: #fff; padding: 40px 0; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-solid fa-bolt text-info me-2"></i>Nexus Elektronik</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+                    <li class="nav-item ms-3">
+                        <button class="btn btn-outline-light position-relative" data-bs-toggle="modal" data-bs-target="#sepetModal">
+                            <i class="fa-solid fa-cart-shopping"></i> Sepetim
+                            <span id="sepet-sayac" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill">Büyük Bahar Kampanyası Başladı!</span>
+            <h1 class="display-4 fw-bold mb-3">Geleceğin Teknolojisine Bugün Sahip Olun</h1>
+            <p class="lead text-muted mb-4">En son teknoloji donanımlar, oyuncu ekipmanları ve dahası seni bekliyor.</p>
+            <a href="#urunler-bolumu" class="btn btn-accent btn-lg px-4 py-2">Alışverişe Başla</a>
+        </div>
+    </header>
+
+    <main class="container my-5" id="urunler-bolumu">
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="fa-solid fa-search"></i></span>
+                    <input type="text" id="arama-kutusu" class="form-control" placeholder="Ürün veya kategori ara...">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div id="kategori-butonlari" class="d-flex flex-wrap gap-2 justify-content-md-end">
+                    <button class="btn btn-dark kategori-btn active" data-kategori="Tümü">Tümü</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="urun-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            <!-- Ürünler dinamik yüklenecek -->
+        </div>
+    </main>
+
+    <div class="modal fade" id="sepetModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Alışveriş Sepetiniz</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="sepet-urunler-liste"></div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5>Toplam Tutar:</h5>
+                        <h4 id="sepet-toplam-tutar" class="text-success fw-bold">0 TL</h4>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                    <button type="button" class="btn btn-success" onclick="siparişiTamamla()">Siparişi Tamamla</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2023 Nexus Elektronik. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let tumUrunler = [];
+        let aktifKategori = "Tümü";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            sepetSayacGuncelle();
+            veriCek();
+
+            document.getElementById("arama-kutusu").addEventListener("input", (e) => {
+                ucluFiltrele(e.target.value, aktifKategori);
+            });
+        });
+
+        async function veriCek() {
+            try {
+                const response = await fetch('products.json');
+                tumUrunler = await response.json();
+                kategorileriOlustur();
+                urunleriEkranaBas(tumUrunler);
+            } catch (error) {
+                console.error("Ürünler yüklenirken hata oluştu:", error);
+            }
+        }
+
+        function kategorileriOlustur() {
+            const kategoriKapsayici = document.getElementById("kategori-butonlari");
+            const kategoriler = ["Tümü", ...new Set(tumUrunler.map(u => u.kategori))];
+            
+            kategoriKapsayici.innerHTML = "";
+            kategoriler.forEach(kat => {
+                const btn = document.createElement("button");
+                btn.className = `btn btn-outline-dark kategori-btn ${kat === 'Tümü' ? 'active btn-dark text-white' : ''}`;
+                btn.textContent = kat;
+                btn.dataset.kategori = kat;
+                btn.addEventListener("click", (e) => {
+                    document.querySelectorAll(".kategori-btn").forEach(b => b.classList.remove("active", "btn-dark", "text-white"));
+                    btn.classList.add("active", "btn-dark", "text-white");
+                    aktifKategori = kat;
+                    ucluFiltrele(document.getElementById("arama-kutusu").value, aktifKategori);
+                });
+                kategoriKapsayici.appendChild(btn);
+            });
+        }
+
+        function ucluFiltrele(aramaMetni, kategori) {
+            aramaMetni = aramaMetni.toLowerCase();
+            const filtrelenmis = tumUrunler.filter(urun => {
+                const uyumluKategori = kategori === "Tümü" || urun.kategori === kategori;
+                const uyumluArama = urun.ad.toLowerCase().includes(aramaMetni) || urun.kisa_aciklama.toLowerCase().includes(aramaMetni);
+                return uyumluKategori && uyumluArama;
+            });
+            urunleriEkranaBas(filtrelenmis);
+        }
+
+        function urunleriEkranaBas(urunler) {
+            const grid = document.getElementById("urun-grid");
+            grid.innerHTML = "";
+
+            if(urunler.length === 0) {
+                grid.innerHTML = `<div class="col-12 text-center py-5"><h4>Aradığınız kriterlere uygun ürün bulunamadı.</h4></div>`;
+                return;
+            }
+
+            urunler.forEach(urun => {
+                const indirimOrani = Math.round((1 - urun.fiyat / urun.eski_fiyat) * 100);
+                const stokUyarisi = urun.stok < 5 ? `<span class="badge bg-warning text-dark">Son ${urun.stok} ürün!</span>` : '';
+
+                const col = document.createElement("div");
+                col.className = "col";
+                col.innerHTML = `
+                    <div class="card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img src="${urun.gorsel}" class="card-img-top" alt="${urun.ad}" style="height: 200px; object-fit: cover;">
+                            <span class="badge badge-discount position-absolute top-0 start-0 m-2">-%${indirimOrani}</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-secondary">${urun.kategori}</span>
+                                ${stokUyarisi}
+                            </div>
+                            <h5 class="card-title fs-6"><a href="product.html?id=${urun.id}" class="text-decoration-none text-dark">${urun.ad}</a></h5>
+                            <p class="card-text text-muted small flex-grow-1">${urun.kisa_aciklama}</p>
+                            <div class="mb-3">
+                                <span class="text-muted text-decoration-line-through small">${urun.eski_fiyat} TL</span>
+                                <h4 class="text-primary fw-bold mb-0">${urun.fiyat} TL</h4>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a href="product.html?id=${urun.id}" class="btn btn-outline-primary btn-sm">İncele</a>
+                                <button class="btn btn-accent btn-sm" onclick='sepeteEkle(${JSON.stringify(urun)})'>Sepete Ekle</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        }
+
+        function sepeteEkle(urun) {
+            let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+            let varOlan = sepet.find(item => item.id === urun.id);
+            if(varOlan) {
+                if(varOlan.adet < urun.stok) varOlan.adet++;
+            } else {
+                sepet.push({ id: urun.id, ad: urun.ad, fiyat: urun.fiyat, gorsel: urun.gorsel, adet: 1 });
+            }
+            localStorage.setItem("sepet", JSON.stringify(sepet));
+            sepetSayacGuncelle();
+        }
+
+        function sepetSayacGuncelle() {
+            let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+            let toplamAdet = sepet.reduce((toplam, item) => toplam + item.adet, 0);
+            document.getElementById("sepet-sayac").textContent = toplamAdet;
+            sepetIceriginiGuncelle(sepet);
+        }
+
+        function sepetIceriginiGuncelle(sepet) {
+            const liste = document.getElementById("sepet-urunler-liste");
+            const toplamTutarEl = document.getElementById("sepet-toplam-tutar");
+            liste.innerHTML = "";
+
+            if(sepet.length === 0) {
+                liste.innerHTML = "<p class='text-center text-muted'>Sepetiniz boş.</p>";
+                toplamTutarEl.textContent = "0 TL";
+                return;
+            }
+
+            let toplamTutar = 0;
+            sepet.forEach(item => {
+                toplamTutar += item.fiyat * item.adet;
+                const div = document.createElement("div");
+                div.className = "d-flex align-items-center justify-content-between mb-3 border-bottom pb-2";
+                div.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <img src="${item.gorsel}" alt="" style="width: 50px; height: 50px; object-fit: cover;" class="rounded me-3">
+                        <div>
+                            <h6 class="mb-0">${item.ad}</h6>
+                            <small class="text-muted">${item.fiyat} TL x ${item.adet}</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger" onclick="sepettenCikar(${item.id})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                liste.appendChild(div);
+            });
+            toplamTutarEl.textContent = toplamTutar + " TL";
+        }
+
+        function sepettenCikar(id) {
+            let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+            sepet = sepet.filter(item => item.id !== id);
+            localStorage.setItem("sepet", JSON.stringify(sepet));
+            sepetSayacGuncelle();
+        }
+
+        function siparişiTamamla() {
+            alert("Siparişiniz başarıyla alındı!");
+            localStorage.removeItem("sepet");
+            sepetSayacGuncelle();
+            bootstrap.Modal.getInstance(document.getElementById('sepetModal')).hide();
+        }
+    </script>
+
+</body>
+</html>

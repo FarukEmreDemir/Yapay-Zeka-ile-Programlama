@@ -1,0 +1,835 @@
+[
+  {
+    "id": 1,
+    "ad": "CyberMech RGB Mekanik Oyuncu Klavyesi",
+    "kategori": "Klavye",
+    "fiyat": 1850,
+    "eski_fiyat": 2299,
+    "stok": 3,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=CyberMech%20RGB%20Mekanik%20Oyuncu",
+    "kisa_aciklama": "Blue switch mekanik tuşlar ve özelleştirilebilir RGB aydınlatma.",
+    "ozellikler": [
+      "Mekanik Blue Switch",
+      "Per-key RGB",
+      "Örgülü Kablo"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "Velocity Pro Kablosuz Oyuncu Mouse",
+    "kategori": "Mouse",
+    "fiyat": 1250,
+    "eski_fiyat": 1599,
+    "stok": 2,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Velocity%20Pro%20Kablosuz%20Oyuncu",
+    "kisa_aciklama": "Ultra hafif tasarım ve yüksek hassasiyetli optik sensör.",
+    "ozellikler": [
+      "16000 DPI",
+      "Şarjlı Batarya",
+      "6 Programlanabilir Tuş"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "SonicStorm 7.1 Surround Kulaklık",
+    "kategori": "Kulaklık",
+    "fiyat": 2100,
+    "eski_fiyat": 2500,
+    "stok": 15,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=SonicStorm%207.1%20Surround%20Kulakl%C4%B1k",
+    "kisa_aciklama": "7.1 sanal çevresel ses desteği ile rakipsiz ses deneyimi.",
+    "ozellikler": [
+      "7.1 Surround",
+      "Gürültü Engelleyici Mikrofon",
+      "Memory Foam Ped"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "UltraView 27\" 165Hz IPS Monitör",
+    "kategori": "Monitör",
+    "fiyat": 5400,
+    "eski_fiyat": 6200,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=UltraView%2027%22%20165Hz%20IPS",
+    "kisa_aciklama": "1ms tepki süresi ve 165Hz tazeleme hızıyla akıcı görüntü.",
+    "ozellikler": [
+      "27 inç IPS",
+      "165Hz",
+      "1ms Tepki Süresi"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "TitanX Ergonomik Oyuncu Koltuğu",
+    "kategori": "Koltuk",
+    "fiyat": 4500,
+    "eski_fiyat": 5300,
+    "stok": 8,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=TitanX%20Ergonomik%20Oyuncu%20Koltu%C4%9Fu",
+    "kisa_aciklama": "Uzun süreli kullanımlar için bel ve boyun destekli tasarım.",
+    "ozellikler": [
+      "Ayarlanabilir Kolçaklar",
+      "180 Derece Yatabilme",
+      "Dayanıklı Metal Gövde"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "Nexus Desk Mat XXL Mousepad",
+    "kategori": "Aksesuar",
+    "fiyat": 350,
+    "eski_fiyat": 450,
+    "stok": 25,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Nexus%20Desk%20Mat%20XXL",
+    "kisa_aciklama": "Su kaydırıcı yüzey ve kaymaz tabanlı büyük boy mousepad.",
+    "ozellikler": [
+      "90x40 cm",
+      "Dikişli Kenarlar",
+      "Su Geçirmez"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "HyperSpeed 1TB NVMe M.2 SSD",
+    "kategori": "Depolama",
+    "fiyat": 2300,
+    "eski_fiyat": 2750,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=HyperSpeed%201TB%20NVMe%20M.2",
+    "kisa_aciklama": "Saniyede 7000 MB okuma hızı ile ultra hızlı veri transferi.",
+    "ozellikler": [
+      "1 TB Kapasite",
+      "PCIe Gen4",
+      "7000 MB/s Okuma"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "NetLink AX3000 Wi-Fi 6 Router",
+    "kategori": "Ağ & Donanım",
+    "fiyat": 2900,
+    "eski_fiyat": 3400,
+    "stok": 12,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=NetLink%20AX3000%20Wi-Fi%206",
+    "kisa_aciklama": "Yüksek hızlı kablosuz bağlantı ve geniş kapsama alanı.",
+    "ozellikler": [
+      "Wi-Fi 6",
+      "Gigabit Portlar",
+      "OFDMA Teknolojisi"
+    ]
+  },
+  {
+    "id": 9,
+    "ad": "SlimCompact Mini Mekanik Klavye",
+    "kategori": "Klavye",
+    "fiyat": 1450,
+    "eski_fiyat": 1800,
+    "stok": 18,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=SlimCompact%20Mini%20Mekanik%20Klavye",
+    "kisa_aciklama": "Yüzde 60 kompakt tasarım, masanızda daha fazla alan.",
+    "ozellikler": [
+      "Red Switch",
+      "Type-C Kablo",
+      "Kompakt %60 Tasarım"
+    ]
+  },
+  {
+    "id": 10,
+    "ad": "Precision Aim Kablolu Oyuncu Mouse",
+    "kategori": "Mouse",
+    "fiyat": 750,
+    "eski_fiyat": 999,
+    "stok": 2,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Precision%20Aim%20Kablolu%20Oyuncu",
+    "kisa_aciklama": "Ergonomik yapısı ve esnek kablosuyla tam hakimiyet.",
+    "ozellikler": [
+      "10000 DPI",
+      "RGB Işıklandırma",
+      "Ergonomik Gövde"
+    ]
+  },
+  {
+    "id": 11,
+    "ad": "BassBoost Kulak İçi Oyuncu Kulaklığı",
+    "kategori": "Kulaklık",
+    "fiyat": 650,
+    "eski_fiyat": 850,
+    "stok": 30,
+    "puan": 4.1,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=BassBoost%20Kulak%20%C4%B0%C3%A7i%20Oyuncu",
+    "kisa_aciklama": "Mobil ve PC uyumlu, mikrofonlu pratik kulak içi kulaklık.",
+    "ozellikler": [
+      "Çift Mikrofon",
+      "3.5mm Jack",
+      "Derin Bas"
+    ]
+  },
+  {
+    "id": 12,
+    "ad": "CurvedVision 32\" 240Hz Oyuncu Monitörü",
+    "kategori": "Monitör",
+    "fiyat": 8900,
+    "eski_fiyat": 10500,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=CurvedVision%2032%22%20240Hz%20Oyuncu",
+    "kisa_aciklama": "Kavisli ekran yapısıyla oyunun içine tamamen dahil olun.",
+    "ozellikler": [
+      "32 inç Kavisli",
+      "240Hz",
+      "FreeSync Premium"
+    ]
+  },
+  {
+    "id": 13,
+    "ad": "ProGamer Fileli Çalışma ve Oyuncu Koltuğu",
+    "kategori": "Koltuk",
+    "fiyat": 3800,
+    "eski_fiyat": 4500,
+    "stok": 10,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=ProGamer%20Fileli%20%C3%87al%C4%B1%C5%9Fma%20ve",
+    "kisa_aciklama": "Terletmeyen file kumaş yapısı ile uzun süreli konfor.",
+    "ozellikler": [
+      "Hava Alınabilir File",
+      "Ayarlanabilir Boyunluk",
+      "Bel Desteği"
+    ]
+  },
+  {
+    "id": 14,
+    "ad": "RGB Alüminyum Kulaklık Standı",
+    "kategori": "Aksesuar",
+    "fiyat": 490,
+    "eski_fiyat": 650,
+    "stok": 22,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=RGB%20Al%C3%BCminyum%20Kulakl%C4%B1k%20Stand%C4%B1",
+    "kisa_aciklama": "USB portlu ve RGB aydınlatmalı şık kulaklık standı.",
+    "ozellikler": [
+      "2x USB Çıkışı",
+      "RGB Taban",
+      "Alüminyum Gövde"
+    ]
+  },
+  {
+    "id": 15,
+    "ad": "SpeedDrive 2TB Harici Taşınabilir SSD",
+    "kategori": "Depolama",
+    "fiyat": 3900,
+    "eski_fiyat": 4600,
+    "stok": 3,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=SpeedDrive%202TB%20Harici%20Ta%C5%9F%C4%B1nabilir",
+    "kisa_aciklama": "Cepte taşınabilir boyutta devasa ve hızlı depolama.",
+    "ozellikler": [
+      "2 TB Kapasite",
+      "Type-C Bağlantı",
+      "Darbeye Dayanıklı"
+    ]
+  },
+  {
+    "id": 16,
+    "ad": "Gigabit 8-Port Metal Masaüstü Switch",
+    "kategori": "Ağ & Donanım",
+    "fiyat": 950,
+    "eski_fiyat": 1200,
+    "stok": 14,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Gigabit%208-Port%20Metal%20Masa%C3%BCst%C3%BC",
+    "kisa_aciklama": "Tak-çalıştır özellikli, metal kasalı yüksek hızlı switch.",
+    "ozellikler": [
+      "8 Port Gigabit",
+      "Metal Kasa",
+      "Enerji Tasarruflu"
+    ]
+  },
+  {
+    "id": 17,
+    "ad": "Wireless Office Sessiz Klavye Mouse Set",
+    "kategori": "Klavye",
+    "fiyat": 1100,
+    "eski_fiyat": 1400,
+    "stok": 19,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Wireless%20Office%20Sessiz%20Klavye",
+    "kisa_aciklama": "Ofis ve ev kullanımı için sessiz tuş teknolojili set.",
+    "ozellikler": [
+      "Kablosuz",
+      "Sessiz Tuşlar",
+      "Uzun Pil Ömrü"
+    ]
+  },
+  {
+    "id": 18,
+    "ad": "Vertical Ergonomik Dikey Mouse",
+    "Kategori": "Mouse",
+    "kategori": "Mouse",
+    "fiyat": 890,
+    "eski_fiyat": 1150,
+    "stok": 2,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Vertical%20Ergonomik%20Dikey%20Mouse",
+    "kisa_aciklama": "Bilek ağrılarını önleyen ergonomik dikey tasarım.",
+    "ozellikler": [
+      "Dikey Tasarım",
+      "Kablosuz",
+      "Ayarlanabilir DPI"
+    ]
+  },
+  {
+    "id": 19,
+    "ad": "Streamer Pro Stüdyo Mikrofonu",
+    "kategori": "Kulaklık",
+    "fiyat": 1750,
+    "eski_fiyat": 2100,
+    "stok": 11,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Streamer%20Pro%20St%C3%BCdyo%20Mikrofonu",
+    "kisa_aciklama": "Yayıncılar ve içerik üreticileri için profesyonel ses kalitesi.",
+    "ozellikler": [
+      "USB Bağlantı",
+      "Cardioid Mikrofon",
+      "Mute Tuşu"
+    ]
+  },
+  {
+    "id": 20,
+    "ad": "ARGB Kasa Fanı 3'lü Paket",
+    "kategori": "Ağ & Donanım",
+    "fiyat": 1300,
+    "eski_fiyat": 1650,
+    "stok": 4,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=ARGB%20Kasa%20Fan%C4%B1%203%27l%C3%BC",
+    "kisa_aciklama": "Yüksek hava akışı ve sessiz çalışma sunan ARGB fan seti.",
+    "ozellikler": [
+      "3'lü Paket",
+      "PWM Kontrol",
+      "Adreslenebilir RGB"
+    ]
+  },
+  {
+    "id": 21,
+    "ad": "Nexus RGB Mekanik Oyuncu Klavyesi",
+    "kategori": "Klavye",
+    "fiyat": 1850,
+    "eski_fiyat": 2200,
+    "stok": 3,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Nexus%20RGB%20Mekanik%20Oyuncu",
+    "kisa_aciklama": "Red switch mekanik tuşlar ve özelleştirilebilir RGB aydınlatma.",
+    "ozellikler": [
+      "Hot-swap switch",
+      "Örgülü kablo",
+      "Türkçe Q dizilim"
+    ]
+  },
+  {
+    "id": 22,
+    "ad": "Zephyr Ultra Hafif Kablosuz Mouse",
+    "kategori": "Mouse",
+    "fiyat": 950,
+    "eski_fiyat": 1200,
+    "stok": 15,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Zephyr%20Ultra%20Hafif%20Kablosuz",
+    "kisa_aciklama": "19000 DPI optik sensör ve 58 gram ergonomik tasarım.",
+    "ozellikler": [
+      "Şarj edilebilir",
+      "Ultra hafif",
+      "Bluetooth ve 2.4G"
+    ]
+  },
+  {
+    "id": 23,
+    "ad": "Aura 7.1 Surround Oyuncu Kulaklığı",
+    "kategori": "Kulaklık",
+    "fiyat": 1450,
+    "eski_fiyat": 1750,
+    "stok": 2,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Aura%207.1%20Surround%20Oyuncu",
+    "kisa_aciklama": "50mm sürücüler ve gürültü önleyici esnek mikrofon.",
+    "ozellikler": [
+      "7.1 Sanal Ses",
+      "RGB Kulaklık",
+      "Memory foam yastık"
+    ]
+  },
+  {
+    "id": 24,
+    "ad": "Horizon 27 inç 165Hz IPS Monitör",
+    "kategori": "Monitör",
+    "fiyat": 5890,
+    "eski_fiyat": 6700,
+    "stok": 8,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Horizon%2027%20in%C3%A7%20165Hz",
+    "kisa_aciklama": "1ms tepki süresi ve FreeSync destekli çerçevesiz panel.",
+    "ozellikler": [
+      "165Hz Yenileme",
+      "IPS Ekran",
+      "DisplayPort ve HDMI"
+    ]
+  },
+  {
+    "id": 25,
+    "ad": "Titan Pro Oyuncu Koltuğu",
+    "kategori": "Koltuk",
+    "fiyat": 4500,
+    "eski_fiyat": 5200,
+    "stok": 4,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Titan%20Pro%20Oyuncu%20Koltu%C4%9Fu",
+    "kisa_aciklama": "3D hareketli kolçak ve bel destek yastıklı ergonomik yapı.",
+    "ozellikler": [
+      "180 derece yatan sırt",
+      "Pistonlu yükseklik",
+      "Terletmez kumaş"
+    ]
+  },
+  {
+    "id": 26,
+    "ad": "Cyberpunk XL Mousepad",
+    "kategori": "Aksesuar",
+    "fiyat": 320,
+    "eski_fiyat": 450,
+    "stok": 25,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Cyberpunk%20XL%20Mousepad",
+    "kisa_aciklama": "Su kaydırıcı yüzey ve dikişli kenar detaylı büyük mousepad.",
+    "ozellikler": [
+      "900x400 mm",
+      "Kaymaz taban",
+      "Su geçirmez"
+    ]
+  },
+  {
+    "id": 27,
+    "ad": "Quantum 1TB NVMe M.2 SSD",
+    "kategori": "Depolama",
+    "fiyat": 2150,
+    "eski_fiyat": 2500,
+    "stok": 12,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Quantum%201TB%20NVMe%20M.2",
+    "kisa_aciklama": "3500 MB/s okuma ve 3000 MB/s yazma hızı.",
+    "ozellikler": [
+      "PCIe Gen3 x4",
+      "M.2 2280",
+      "Yüksek dayanıklılık"
+    ]
+  },
+  {
+    "id": 28,
+    "ad": "Velocity Wi-Fi 6 Router",
+    "kategori": "Ağ & Donanım",
+    "fiyat": 1600,
+    "eski_fiyat": 1950,
+    "stok": 1,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Velocity%20Wi-Fi%206%20Router",
+    "kisa_aciklama": "AX1800 hız ve yüksek kapsama alanına sahip fiber uyumlu router.",
+    "ozellikler": [
+      "Wi-Fi 6",
+      "Gigabit portlar",
+      "Ebeveyn kontrolü"
+    ]
+  },
+  {
+    "id": 29,
+    "ad": "Spectra Düşük Profil Mekanik Klavye",
+    "kategori": "Klavye",
+    "fiyat": 2100,
+    "eski_fiyat": 2400,
+    "stok": 10,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Spectra%20D%C3%BC%C5%9F%C3%BCk%20Profil%20Mekanik",
+    "kisa_aciklama": "İnce gövde tasarımı ve sessiz optik tuş anahtarları.",
+    "ozellikler": [
+      "Type-C bağlantı",
+      "Alüminyum kasa",
+      "Çoklu cihaz eşleme"
+    ]
+  },
+  {
+    "id": 30,
+    "ad": "Vortex Ergonomik Dikey Mouse",
+    "kategori": "Mouse",
+    "fiyat": 750,
+    "eski_fiyat": 900,
+    "stok": 3,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Vortex%20Ergonomik%20Dikey%20Mouse",
+    "kisa_aciklama": "Bilek ağrılarını önleyen dikey formda kablosuz mouse.",
+    "ozellikler": [
+      "Ergonomik açı",
+      "Ayarlanabilir DPI",
+      "Sessiz tuşlar"
+    ]
+  },
+  {
+    "id": 31,
+    "ad": "Echo Kulaklık Standı ve USB Hub",
+    "kategori": "Aksesuar",
+    "fiyat": 550,
+    "eski_fiyat": 700,
+    "stok": 18,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Echo%20Kulakl%C4%B1k%20Stand%C4%B1%20ve",
+    "kisa_aciklama": "RGB aydınlatmalı ve 2 adet USB 3.0 portlu kulaklık tutucu.",
+    "ozellikler": [
+      "USB Hub",
+      "RGB Taban",
+      "Sağlam gövde"
+    ]
+  },
+  {
+    "id": 32,
+    "ad": "Pulse 24 inç 75Hz Ofis Monitörü",
+    "kategori": "Monitör",
+    "fiyat": 3100,
+    "eski_fiyat": 3600,
+    "stok": 6,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Pulse%2024%20in%C3%A7%2075Hz",
+    "kisa_aciklama": "Göz yormayan mat ekran teknolojisine sahip VA panel.",
+    "ozellikler": [
+      "75Hz",
+      "Full HD",
+      "Dahili hoparlör"
+    ]
+  },
+  {
+    "id": 33,
+    "ad": "Matrix RGB Mouse Bungee",
+    "kategori": "Aksesuar",
+    "fiyat": 280,
+    "eski_fiyat": 350,
+    "stok": 30,
+    "puan": 4.1,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Matrix%20RGB%20Mouse%20Bungee",
+    "kisa_aciklama": "Kablo karışıklığını önleyen esnek kollu bungee.",
+    "ozellikler": [
+      "Ağırlıklı taban",
+      "Esnek silikon kol",
+      "USB çıkışları"
+    ]
+  },
+  {
+    "id": 34,
+    "ad": "DataVault 2TB Taşınabilir Harici Disk",
+    "kategori": "Depolama",
+    "fiyat": 2400,
+    "eski_fiyat": 2850,
+    "stok": 4,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=DataVault%202TB%20Ta%C5%9F%C4%B1nabilir%20Harici",
+    "kisa_aciklama": "Darbeye dayanıklı silikon kılıflı yüksek kapasiteli disk.",
+    "ozellikler": [
+      "USB 3.2",
+      "2 Terabayt",
+      "Kompakt tasarım"
+    ]
+  },
+  {
+    "id": 35,
+    "ad": "Apex Fileli Yönetici Koltuğu",
+    "kategori": "Koltuk",
+    "fiyat": 3800,
+    "eski_fiyat": 4400,
+    "stok": 7,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Apex%20Fileli%20Y%C3%B6netici%20Koltu%C4%9Fu",
+    "kisa_aciklama": "Tam ortopedik sırt destekli ve nefes alan file kumaş.",
+    "ozellikler": [
+      "File sırt",
+      "Ayarlanabilir boyunluk",
+      "Çelik ayak"
+    ]
+  },
+  {
+    "id": 36,
+    "ad": "SignalBoost 5 Portlu Gigabit Switch",
+    "kategori": "Ağ & Donanım",
+    "fiyat": 450,
+    "eski_fiyat": 550,
+    "stok": 22,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=SignalBoost%205%20Portlu%20Gigabit",
+    "kisa_aciklama": "Tak-çalıştır özellikli metal kasalı masaüstü switch.",
+    "ozellikler": [
+      "5 x 10/100/1000 Mbps",
+      "Metal kasa",
+      "Fansız sessiz yapı"
+    ]
+  },
+  {
+    "id": 37,
+    "ad": "Nova Studio Stüdyo Kulaklığı",
+    "kategori": "Kulaklık",
+    "fiyat": 1900,
+    "eski_fiyat": 2300,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Nova%20Studio%20St%C3%BCdyo%20Kulakl%C4%B1%C4%9F%C4%B1",
+    "kisa_aciklama": "Müzik yapımcıları ve yayıncılar için yüksek nötr ses kalitesi.",
+    "ozellikler": [
+      "Stüdyo sınıfı",
+      "Değiştirilebilir kablo",
+      "Deri pedler"
+    ]
+  },
+  {
+    "id": 38,
+    "ad": "Hyperion Dokunmatik Sayısal Tuş Takımı",
+    "kategori": "Klavye",
+    "fiyat": 600,
+    "eski_fiyat": 750,
+    "stok": 14,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Hyperion%20Dokunmatik%20Say%C4%B1sal%20Tu%C5%9F",
+    "kisa_aciklama": "Dizüstü bilgisayarlar için kablosuz numpad klavye.",
+    "ozellikler": [
+      "Bluetooth",
+      "İnce profil",
+      "Uzun pil ömrü"
+    ]
+  },
+  {
+    "id": 39,
+    "ad": "Stellar 4K Web Kamera",
+    "kategori": "Aksesuar",
+    "fiyat": 2600,
+    "eski_fiyat": 3100,
+    "stok": 5,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Stellar%204K%20Web%20Kamera",
+    "kisa_aciklama": "Otomatik odaklama ve çift mikrofonlu yayın kamerası.",
+    "ozellikler": [
+      "4K Ultra HD",
+      "Gizlilik kapağı",
+      "Işık dengeleme"
+    ]
+  },
+  {
+    "id": 40,
+    "ad": "Zenith 500GB Taşınabilir SSD",
+    "kategori": "Depolama",
+    "fiyat": 1700,
+    "eski_fiyat": 2000,
+    "stok": 9,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Zenith%20500GB%20Ta%C5%9F%C4%B1nabilir%20SSD",
+    "kisa_aciklama": "Cep boyutuyla 1050 MB/s aktarım hızına sahip harici SSD.",
+    "ozellikler": [
+      "Type-C",
+      "Darbe emici",
+      "Hafif gövde"
+    ]
+  },
+  {
+    "id": 41,
+    "ad": "CyberMech RGB Mekanik Oyuncu Klavyesi",
+    "kategori": "Klavye",
+    "fiyat": 1850,
+    "eski_fiyat": 2200,
+    "stok": 3,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=CyberMech%20RGB%20Mekanik%20Oyuncu",
+    "kisa_aciklama": "Red switch mekanik tuşlar ve özelleştirilebilir RGB aydınlatma.",
+    "ozellikler": [
+      "Hot-swap PCB",
+      "Outemu Red Switch",
+      "N-Key Rollover"
+    ]
+  },
+  {
+    "id": 42,
+    "ad": "ShadowStrike Kablosuz Oyuncu Mouselu",
+    "kategori": "Mouse",
+    "fiyat": 950,
+    "eski_fiyat": 1250,
+    "stok": 2,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=ShadowStrike%20Kablosuz%20Oyuncu%20Mouselu",
+    "kisa_aciklama": "Ultra hafif gövde ve 16000 DPI optik sensör.",
+    "ozellikler": [
+      "72g Ağırlık",
+      "1ms Gecikme",
+      "Şarjlı Stand"
+    ]
+  },
+  {
+    "id": 43,
+    "ad": "AuraPro 7.1 Surround Kulaklık",
+    "kategori": "Kulaklık",
+    "fiyat": 1450,
+    "eski_fiyat": 1800,
+    "stok": 15,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=AuraPro%207.1%20Surround%20Kulakl%C4%B1k",
+    "kisa_aciklama": "Konforlu hafızalı kulak yastıkları ve gürültü engelleyici mikrofon.",
+    "ozellikler": [
+      "7.1 Sanal Ses",
+      "RGB Kulaklık Başlığı",
+      "Örgülü Kablo"
+    ]
+  },
+  {
+    "id": 44,
+    "ad": "UltraVision 27\" 165Hz IPS Monitör",
+    "kategori": "Monitör",
+    "fiyat": 5400,
+    "eski_fiyat": 6200,
+    "stok": 4,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=UltraVision%2027%22%20165Hz%20IPS",
+    "kisa_aciklama": "1ms tepki süresi ve FreeSync destekli oyuncu monitörü.",
+    "ozellikler": [
+      "1920x1080 FHD",
+      "IPS Panel",
+      "165Hz Yenileme"
+    ]
+  },
+  {
+    "id": 45,
+    "ad": "Titan Pro Ergonomik Oyuncu Koltuğu",
+    "kategori": "Koltuk",
+    "fiyat": 4200,
+    "eski_fiyat": 4900,
+    "stok": 2,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Titan%20Pro%20Ergonomik%20Oyuncu",
+    "kisa_aciklama": "Tam yatar sırt mekanizması ve ayarlanabilir 3D kollar.",
+    "ozellikler": [
+      "Poliüretan Deri",
+      "Bel ve Boyun Yastığı",
+      "Class 4 Amortisör"
+    ]
+  },
+  {
+    "id": 46,
+    "ad": "Nexus RGB Mousepad ve Çoklayıcı",
+    "kategori": "Aksesuar",
+    "fiyat": 450,
+    "eski_fiyat": 600,
+    "stok": 25,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=Nexus%20RGB%20Mousepad%20ve",
+    "kisa_aciklama": "Kaymaz kauçuk tabanlı, su itici yüzeyli oyuncu mousepad.",
+    "ozellikler": [
+      "800x300mm Boyut",
+      "USB Hub Girişi",
+      "Dokunmatik RGB Kontrol"
+    ]
+  },
+  {
+    "id": 47,
+    "ad": "SpeedDrive 1TB NVMe M.2 SSD",
+    "kategori": "Depolama",
+    "fiyat": 2100,
+    "eski_fiyat": 2500,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=SpeedDrive%201TB%20NVMe%20M.2",
+    "kisa_aciklama": "3500 MB/s okuma ve yazma hızına sahip yüksek hızlı depolama.",
+    "ozellikler": [
+      "PCIe Gen3 x4",
+      "M.2 2280",
+      "Dayanıklı Yapı"
+    ]
+  },
+  {
+    "id": 48,
+    "ad": "NetSpeed AX3000 Wi-Fi 6 Router",
+    "kategori": "Ağ & Donanım",
+    "fiyat": 2800,
+    "eski_fiyat": 3400,
+    "stok": 12,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=NetSpeed%20AX3000%20Wi-Fi%206",
+    "kisa_aciklama": "Kesintisiz ve yüksek hızlı kablosuz internet deneyimi.",
+    "ozellikler": [
+      "Wi-Fi 6 Teknolojisi",
+      "Gigabit Portlar",
+      "4 Harici Anten"
+    ]
+  },
+  {
+    "id": 49,
+    "ad": "SlimKeys Kablosuz Ofis Klavyesi",
+    "kategori": "Klavye",
+    "fiyat": 750,
+    "eski_fiyat": 950,
+    "stok": 18,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=SlimKeys%20Kablosuz%20Ofis%20Klavyesi",
+    "kisa_aciklama": "Sessiz tuş yapısı ve ince, şık tasarımıyla ofis kullanımı için ideal.",
+    "ozellikler": [
+      "Bluetooth ve 2.4GHz",
+      "Uzun Pil Ömrü",
+      "Multimedya Tuşları"
+    ]
+  },
+  {
+    "id": 50,
+    "ad": "ErgoGrip Dikey Sessiz Mouse",
+    "kategori": "Mouse",
+    "fiyat": 550,
+    "eski_fiyat": 700,
+    "stok": 4,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=ErgoGrip%20Dikey%20Sessiz%20Mouse",
+    "kisa_aciklama": "Bilek ağrılarını önleyen ergonomik dikey tasarım.",
+    "ozellikler": [
+      "Sessiz Tıklama",
+      "Ayarlanabilir DPI",
+      "Şarj Edilebilir Pil"
+    ]
+  },
+  {
+    "id": 51,
+    "ad": "SoundWave Bluetooth Kulak Üstü Kulaklık",
+    "kategori": "Kulaklık",
+    "fiyat": 1200,
+    "eski_fiyat": 1500,
+    "stok": 8,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=SoundWave%20Bluetooth%20Kulak%20%C3%9Cst%C3%BC",
+    "kisa_aciklama": "Derin baslar ve 40 saate varan kesintisiz müzik keyfi.",
+    "ozellikler": [
+      "Aktif Gürültü Engelleme",
+      "Katlanabilir Tasarım",
+      "Dahili Mikrofon"
+    ]
+  },
+  {
+    "id": 52,
+    "ad": "DataVault 2TB Taşınabilir Harici Disk",
+    "kategori": "Depolama",
+    "fiyat": 1900,
+    "eski_fiyat": 2300,
+    "stok": 14,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/1a1a2e/00f5d4.png?text=DataVault%202TB%20Ta%C5%9F%C4%B1nabilir%20Harici",
+    "kisa_aciklama": "Verilerinizi güvenle saklayın, USB 3.2 ile hızlı aktarım yapın.",
+    "ozellikler": [
+      "USB 3.2 Gen 1",
+      "Darbelere Dayanıklı",
+      "Tak-Çalıştır"
+    ]
+  }
+]

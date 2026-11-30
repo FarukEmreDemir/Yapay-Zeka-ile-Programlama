@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim & SSS - Nexus Elektronik</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-color: #0f172a; --accent-color: #00f5d4; }
+        body { background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background-color: var(--primary-color); }
+        .navbar-brand, .nav-link { color: #fff !important; }
+        .nav-link:hover { color: var(--accent-color) !important; }
+        .btn-accent { background-color: var(--accent-color); color: var(--primary-color); font-weight: bold; }
+        .btn-accent:hover { background-color: #0de0bf; color: var(--primary-color); }
+        footer { background-color: var(--primary-color); color: #fff; padding: 40px 0; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-solid fa-bolt text-info me-2"></i>Nexus Elektronik</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">İletişim</a></li>
+                    <li class="nav-item ms-3">
+                        <button class="btn btn-outline-light position-relative" data-bs-toggle="modal" data-bs-target="#sepetModal">
+                            <i class="fa-solid fa-cart-shopping"></i> Sepetim
+                            <span id="sepet-sayac" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h1 class="fw-bold">Bize Ulaşın & Bilgi Merkezi</h1>
+                <p class="text-muted">Sorularınız için buradayız. Aşağıdaki bilgi kartlarını inceleyebilir ya da form aracılığıyla bize yazabilirsiniz.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 text-center p-4">
+                    <div class="card-body">
+                        <i class="fa-solid fa-truck-fast fa-3x text-primary mb-3"></i>
+                        <h4 class="card-title">Hızlı Kargo</h4>
+                        <p class="card-text text-muted">Saat 16:00'ya kadar verilen siparişler aynı gün kargoya verilir ve ortalama 1-3 iş gününde teslim edilir.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 text-center p-4">
+                    <div class="card-body">
+                        <i class="fa-solid fa-shield-halved fa-3x text-primary mb-3"></i>
+                        <h4 class="card-title">Garanti Koşulları</h4>
+                        <p class="card-text text-muted">Tüm ürünlerimiz resmi distribütör garantili olup, en az 2 yıl boyunca birebir değişim ve teknik destek güvencesindedir.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 text-center p-4">
+                    <div class="card-body">
+                        <i class="fa-solid fa-face-smile fa-3x text-primary mb-3"></i>
+                        <h4 class="card-title">Müşteri Memnuniyeti</h4>
+                        <p class="card-text text-muted">7/24 kesintisiz destek hattımız ve koşulsuz 14 gün iade garantimiz ile memnuniyetiniz en büyük önceliğimizdir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-4">İletişim Formu</h3>
+                <div id="form-geri-bildirim"></div>
+                <form id="iletisim-formu" novalidate>
+                    <div class="mb-3">
+                        <label for="adSoyad" class="form-label">Ad Soyad</label>
+                        <input type="text" class="form-control" id="adSoyad">
+                    </div>
+                    <div class="mb-3">
+                        <label for="eposta" class="form-label">E-posta Adresi</label>
+                        <input type="email" class="form-control" id="eposta">
+                    </div>
+                    <div class="mb-3">
+                        <label for="konu" class="form-label">Konu</label>
+                        <input type="text" class="form-control" id="konu">
+                    </div>
+                    <div class="mb-3">
+                        <label for="mesaj" class="form-label">Mesaj</label>
+                        <textarea class="form-control" id="mesaj" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-accent w-100 py-2">Gönder</button>
+                </form>
+            </div>
+
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-4">Sıkça Sorulan Sorular (SSS)</h3>
+                <div class="accordion" id="sssAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                Siparişim ne zaman kargoya verilir?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#sssAccordion">
+                            <div class="accordion-body">
+                                Hafta içi saat 16:00'ya kadar verilen tüm siparişler aynı gün kargo firmasına teslim edilmektedir.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                İade sürecim nasıl işler?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#sssAccordion">
+                            <div class="accordion-body">
+                                Ürünü teslim aldığınız tarihten itibaren 14 gün içinde kutusu ve faturasıyla birlikte anlaşmalı kargo firmamızla ücretsiz olarak iade edebilirsiniz.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                Ürünler orijinal mi ve garantili mi?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#sssAccordion">
+                            <div class="accordion-body">
+                                Sitemizde satılan tüm elektronik ürünler %100 orijinal olup, Türkiye resmi distribütörleri tarafından en az 2 yıl garantilidir.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                Kapıda ödeme seçeneğiniz var mı?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#sssAccordion">
+                            <div class="accordion-body">
+                                Güvenli alışveriş standartlarımız gereği ödemelerimizi kredi kartı, banka kartı ve havale/EFT yöntemleriyle online olarak kabul etmekteyiz.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="sepetModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Alışveriş Sepetiniz</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="sepet-urunler-liste"></div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5>Toplam Tutar:</h5>
+                        <h4 id="sepet-toplam-tutar" class="text-success fw-bold">0 TL</h4>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                    <button type="button" class="btn btn-success" onclick="siparişiTamamla()">Siparişi Tamamla</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2023 Nexus Elektronik. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            sepetSayacGuncelle();
+
+            document.getElementById("iletisim-formu").addEventListener("submit", (e) => {
+                e.preventDefault();
+                formuDogrulaVeGonder();
+            });
+        });
+
+        function formuDogrulaVeGonder() {
+            const adSoyad = document.getElementById("adSoyad").value.trim();
+            const eposta = document.getElementById("eposta").value.trim();
+            const konu = document.getElementById("konu").value.trim();
+            const mesaj = document.getElementById("mesaj").value.trim();
+            const geriBildirim = document.getElementById("form-geri-bildirim");
+
+            const epostaRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!adSoyad || !eposta || !konu || !mesaj) {
+                geriBildirim.innerHTML = `<div class="alert alert-danger">Lütfen tüm alanları doldurun.</div>`;
+                return;
+            }
+
+            if (!epostaRegex.test(eposta)) {
+                geriBildirim.innerHTML = `<div class="alert alert-danger">Lütfen geçerli bir e-posta adresi girin.</div>`;
+                return;
+            }
+
+            geriBildirim.innerHTML = `<div class="alert alert-success">Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.</div>`;
+            document.getElementById("iletisim-formu").reset();
+        }
+
+        function sepetSayacGuncelle() {
+            let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+            let toplamAdet = sepet.reduce((toplam, item) => toplam + item.adet, 0);
+            document.getElementById("sepet-sayac").textContent = toplamAdet;
+            sepetIceriginiGuncelle(sepet);
+        }
+
+        function sepetIceriginiGuncelle(sepet) {
+            const liste = document.getElementById("sepet-urunler-liste");
+            const toplamTutarEl = document.getElementById("sepet-toplam-tutar");
+            liste.innerHTML = "";
+
+            if(sepet.length === 0) {
+                liste.innerHTML = "<p class='text-center text-muted'>Sepetiniz boş.</p>";
+                toplamTutarEl.textContent = "0 TL";
+                return;
+            }
+
+            let toplamTutar = 0;
+            sepet.forEach(item => {
+                toplamTutar += item.fiyat * item.adet;
+                const div = document.createElement("div");
+                div.className = "d-flex align-items-center justify-content-between mb-3 border-bottom pb-2";
+                div.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <img src="${item.gorsel}" alt="" style="width: 50px; height: 50px; object-fit: cover;" class="rounded me-3">
+                        <div>
+                            <h6 class="mb-0">${item.ad}</h6>
+                            <small class="text-muted">${item.fiyat} TL x ${item.adet}</small>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger" onclick="sepettenCikar(${item.id})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                liste.appendChild(div);
+            });
+            toplamTutarEl.textContent = toplamTutar + " TL";
+        }
+
+        function sepettenCikar(id) {
+            let sepet = JSON.parse(localStorage.getItem("sepet")) || [];
+            sepet = sepet.filter(item => item.id !== id);
+            localStorage.setItem("sepet", JSON.stringify(sepet));
+            sepetSayacGuncelle();
+        }
+
+        function siparişiTamamla() {
+            alert("Siparişiniz başarıyla alındı!");
+            localStorage.removeItem("sepet");
+            sepetSayacGuncelle();
+            bootstrap.Modal.getInstance(document.getElementById('sepetModal')).hide();
+        }
+    </script>
+
+</body>
+</html>
