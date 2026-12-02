@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme Yap - Nexus Elektronik</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-color: #0f172a; --accent-color: #00f5d4; }
+        body { background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background-color: var(--primary-color); }
+        .navbar-brand, .nav-link { color: #fff !important; }
+        .nav-link:hover { color: var(--accent-color) !important; }
+        .btn-accent { background-color: var(--accent-color); color: var(--primary-color); font-weight: bold; }
+        .btn-accent:hover { background-color: #0de0bf; color: var(--primary-color); }
+        footer { background-color: var(--primary-color); color: #fff; padding: 40px 0; margin-top: 60px; }
+
+        /* Kredi Kartı 3D Flip Stilleri */
+        .credit-card-container { perspective: 1000px; width: 100%; max-width: 380px; height: 220px; margin: 0 auto; }
+        .credit-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s ease; }
+        .credit-card.flipped { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-front { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; }
+        .card-back { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; transform: rotateY(180deg); }
+        .card-stripe { background: #000; height: 40px; margin: 10px -20px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-solid fa-bolt text-info me-2"></i>Nexus Elektronik</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-outline-light position-relative" href="cart.html">
+                            <i class="fa-solid fa-cart-shopping"></i> Sepetim
+                            <span id="sepet-sayac" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row">
+            <div class="col-12 text-center mb-4">
+                <h1 class="fw-bold">Güvenli Ödeme Ekranı</h1>
+                <p class="text-muted">Siparişinizi tamamlamak için lütfen teslimat ve ödeme bilgilerinizi girin.</p>
+            </div>
+        </div>
+
+        <div id="odeme-sayfa-icerik">
+            <div class="row g-5">
+                <!-- Sol: Formlar -->
+                <div class="col-lg-7">
+                    <form id="siparis-formu" novalidate onsubmit="siparişiOnayla(event)">
+                        <div class="card shadow-sm p-4 mb-4">
+                            <h4 class="fw-bold mb-3"><i class="fa-solid fa-truck-fast me-2 text-primary"></i>Teslimat Adresi</h4>
+                            <div class="mb-3">
+                                <label for="checkout-adSoyad" class="form-label">Ad Soyad</label>
+                                <input type="text" class="form-control" id="checkout-adSoyad" required>
+                                <div class="invalid-feedback">Lütfen ad soyad giriniz.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="checkout-telefon" class="form-label">Telefon Numarası (05XX...)</label>
+                                <input type="tel" class="form-control" id="checkout-telefon" placeholder="05554443322" maxlength="11" required>
+                                <div class="invalid-feedback">Geçerli bir telefon numarası giriniz (Örn: 05554443322).</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="checkout-il" class="form-label">İl</label>
+                                    <input type="text" class="form-control" id="checkout-il" required>
+                                    <div class="invalid-feedback">İl alanı zorunludur.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="checkout-ilce" class="form-label">İlçe</label>
+                                    <input type="text" class="form-control" id="checkout-ilce" required>
+                                    <div class="invalid-feedback">İlçe alanı zorunludur.</div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="checkout-adres" class="form-label">Açık Adres</label>
+                                <textarea class="form-control" id="checkout-adres" rows="3" required></textarea>
+                                <div class="invalid-feedback">Açık adres alanı zorunludur.</div>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm p-4 mb-4">
+                            <h4 class="fw-bold mb-3"><i class="fa-solid fa-credit-card me-2 text-primary"></i>Ödeme Bilgileri</h4>
+                            
+                            <!-- Sanal Kart Önizleme -->
+                            <div class="mb-4">
+                                <div class="credit-card-container">
+                                    <div class="credit-card" id="sanal-kart">
+                                        <div class="card-front">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <i class="fa-solid fa-sim-card fa-2x text-warning"></i>
+                                                <span class="fw-bold">NEXUSPAY</span>
+                                            </div>
+                                            <div class="fs-4 tracking-wider font-monospace" id="kart-no-gorunum">0000 0000 0000 0000</div>
+                                            <div class="d-flex justify-content-between">
+                                                <div>
+                                                    <small class="d-block text-muted" style="font-size: 10px;">KART SAHİBİ</small>
+                                                    <span id="kart-isim-gorunum" class="text-uppercase fw-bold text-truncate" style="max-width: 200px; display:inline-block;">AD SOYAD</span>
+                                                </div>
+                                                <div>
+                                                    <small class="d-block text-muted" style="font-size: 10px;">SKT</small>
+                                                    <span id="kart-tarih-gorunum">MM/YY</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-back">
+                                            <div class="card-stripe"></div>
+                                            <div class="bg-white text-dark p-2 rounded text-end font-monospace fw-bold" id="kart-cvv-gorunum">000</div>
+                                            <small class="text-muted text-center" style="font-size: 10px;">Güvenli Ödeme Altyapısı - Nexus Elektronik</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="kart-numarasi" class="form-label">Kart Numarası</label>
+                                <input type="text" class="form-control font-monospace" id="kart-numarasi" maxlength="19" placeholder="4543 2100 1234 5678" required oninput="kartGuncelle()">
+                            </div>
+                            <div class="mb-3">
+                                <label for="kart-sahibi" class="form-label">Kart Üzerindeki İsim</label>
+                                <input type="text" class="form-control" id="kart-sahibi" placeholder="AD SOYAD" required oninput="kartGuncelle()">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="kart-tarih" class="form-label">Son Kullanma Tarihi</label>
+                                    <input type="text" class="form-control font-monospace" id="kart-tarih" placeholder="MM/YY" maxlength="5" required oninput="kartGuncelle()">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="kart-cvv" class="form-label">CVV</label>
+                                    <input type="password" class="form-control font-monospace" id="kart-cvv" placeholder="123" maxlength="3" required onfocus="kartDondur(true)" onblur="kartDondur(false)" oninput="kartGuncelle()">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-accent w-100 py-3 fs-5">Siparişi Onayla</button>
+                    </form>
+                </div>
+
+                <!-- Sağ: Sepet Özeti -->
+                <div class="col-lg-5">
+                    <div class="card shadow-sm p-4">
+                        <h4 class="fw-bold mb-3">Sipariş Özeti</h4>
+                        <div id="checkout-sepet-liste" class="mb-3">
+                            <!-- Dinamik sepet ürünleri -->
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Ara Toplam:</span>
+                            <span id="checkout-ara-toplam" class="fw-bold">0 TL</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Kargo:</span>
+                            <span id="checkout-kargo">0 TL</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5 class="fw-bold">Genel Toplam:</h5>
+                            <h5 id="checkout-toplam" class="text-success fw-bold">0 TL</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Yapısı -->
+    <div class="modal fade" id="sepetModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Alışveriş Sepetiniz</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="sepet-urunler-liste"></div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5>Toplam Tutar:</h5>
+                        <h4 id="sepet-toplam-tutar" class="text-success fw-bold">0 TL</h4>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                    <button type="button" class="btn btn-success" onclick="siparişiTamamla()">Siparişi Tamamla</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Nexus Elektronik. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            checkoutOzetGetir();
+        });
+
+        function checkoutOzetGetir() {
+            const sepet = JSON.parse(localStorage.getItem('eticaret_sepet')) || [];
+            const listeEl = document.getElementById("checkout-sepet-liste");
+            const araToplamEl = document.getElementById("checkout-ara-toplam");
+            const kargoEl = document.getElementById("checkout-kargo");
+            const toplamEl = document.getElementById("checkout-toplam");
+
+            if (sepet.length === 0) {
+                document.getElementById("odeme-sayfa-icerik").innerHTML = `
+                    <div class="text-center py-5">
+                        <h3>Sepetinizde ürün bulunmuyor.</h3>
+                        <p class="text-muted">Ödeme yapabilmek için sepetinize ürün eklemelisiniz.</p>
+                        <a href="index.html" class="btn btn-accent mt-3">Ana Sayfaya Dön</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="list-group list-group-flush">';
+            let araToplam = 0;
+
+            sepet.forEach(item => {
+                araToplam += item.fiyat * item.adet;
+                html += `
+                    <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <div class="d-flex align-items-center">
+                            <img src="${item.gorsel}" style="width: 40px; height: 40px; object-fit: cover;" class="rounded me-2">
+                            <div>
+                                <h6 class="mb-0 small">${item.ad}</h6>
+                                <small class="text-muted">${item.adet} Adet</small>
+                            </div>
+                        </div>
+                        <span class="fw-bold">${(item.fiyat * item.adet).toLocaleString()} TL</span>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            listeEl.innerHTML = html;
+
+            let kargo = araToplam >= 1500 ? 0 : 75;
+            let genelToplam = araToplam + kargo;
+
+            araToplamEl.textContent = araToplam.toLocaleString() + " TL";
+            kargoEl.textContent = kargo === 0 ? "Ücretsiz" : kargo + " TL";
+            toplamEl.textContent = genelToplam.toLocaleString() + " TL";
+        }
+
+        function kartGuncelle() {
+            const no = document.getElementById("kart-numarasi").value || "0000 0000 0000 0000";
+            const isim = document.getElementById("kart-sahibi").value || "AD SOYAD";
+            const tarih = document.getElementById("kart-tarih").value || "MM/YY";
+            const cvv = document.getElementById("kart-cvv").value || "000";
+
+            document.getElementById("kart-no-gorunum").textContent = no;
+            document.getElementById("kart-isim-gorunum").textContent = isim;
+            document.getElementById("kart-tarih-gorunum").textContent = tarih;
+            document.getElementById("kart-cvv-gorunum").textContent = cvv;
+        }
+
+        function kartDondur(arkada) {
+            const kart = document.getElementById("sanal-kart");
+            if (arkada) {
+                kart.classList.add("flipped");
+            } else {
+                kart.classList.remove("flipped");
+            }
+        }
+
+        function siparişiOnayla(event) {
+            event.preventDefault();
+
+            const adSoyad = document.getElementById("checkout-adSoyad").value.trim();
+            const telefon = document.getElementById("checkout-telefon").value.trim();
+            const il = document.getElementById("checkout-il").value.trim();
+            const ilce = document.getElementById("checkout-ilce").value.trim();
+            const adres = document.getElementById("checkout-adres").value.trim();
+            
+            const telefonRegex = /^05\d{9}$/;
+
+            let hata = false;
+
+            if (!adSoyad) { document.getElementById("checkout-adSoyad").classList.add("is-invalid"); hata = true; }
+            else { document.getElementById("checkout-adSoyad").classList.remove("is-invalid"); }
+
+            if (!telefonRegex.test(telefon)) { document.getElementById("checkout-telefon").classList.add("is-invalid"); hata = true; }
+            else { document.getElementById("checkout-telefon").classList.remove("is-invalid"); }
+
+            if (!il) { document.getElementById("checkout-il").classList.add("is-invalid"); hata = true; }
+            else { document.getElementById("checkout-il").classList.remove("is-invalid"); }
+
+            if (!ilce) { document.getElementById("checkout-ilce").classList.add("is-invalid"); hata = true; }
+            else { document.getElementById("checkout-ilce").classList.remove("is-invalid"); }
+
+            if (!adres) { document.getElementById("checkout-adres").classList.add("is-invalid"); hata = true; }
+            else { document.getElementById("checkout-adres").classList.remove("is-invalid"); }
+
+            // Kart formu basit kontrolleri
+            const kartNo = document.getElementById("kart-numarasi").value.trim();
+            const kartSahibi = document.getElementById("kart-sahibi").value.trim();
+            const kartTarih = document.getElementById("kart-tarih").value.trim();
+            const kartCvv = document.getElementById("kart-cvv").value.trim();
+
+            if (!kartNo || !kartSahibi || !kartTarih || !kartCvv) {
+                alert("Lütfen tüm kredi kartı bilgilerini eksiksiz doldurun.");
+                hata = true;
+            }
+
+            if (hata) return;
+
+            // Rastgele Sipariş Numarası Üret
+            const rastgeleKod = "#SP-2026-" + Math.floor(1000 + Math.random() * 9000);
+            
+            // Sepeti Temizle
+            localStorage.removeItem('eticaret_sepet');
+
+            // Onay Fişini Göster
+            document.getElementById("odeme-sayfa-icerik").innerHTML = `
+                <div class="row justify-content-center">
+                    <div class="col-md-8 text-center">
+                        <div class="card shadow-sm p-5">
+                            <div class="mb-4 text-success"><i class="fa-solid fa-circle-check fa-5x"></i></div>
+                            <h2 class="fw-bold mb-2">Siparişiniz Başarıyla Alındı!</h2>
+                            <p class="text-muted mb-4">Teşekkür ederiz. Siparişiniz hazırlanma aşamasına geçmiştir.</p>
+                            
+                            <div class="bg-light p-3 rounded mb-4 text-start">
+                                <h5 class="fw-bold text-dark border-bottom pb-2">Sipariş Fişi</h5>
+                                <p class="mb-1"><strong>Sipariş Numarası:</strong> <span class="text-primary font-monospace">${rastgeleKod}</span></p>
+                                <p class="mb-1"><strong>Alıcı:</strong> ${adSoyad}</p>
+                                <p class="mb-1"><strong>Telefon:</strong> ${telefon}</p>
+                                <p class="mb-0"><strong>Teslimat Adresi:</strong> ${adres} / ${ilce} / ${il}</p>
+                            </div>
+
+                            <a href="index.html" class="btn btn-accent px-5 py-2">Ana Sayfaya Dön</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

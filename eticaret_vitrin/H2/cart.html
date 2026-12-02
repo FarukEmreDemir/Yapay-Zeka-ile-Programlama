@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim - Nexus Elektronik</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-color: #0f172a; --accent-color: #00f5d4; }
+        body { background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+        .navbar { background-color: var(--primary-color); }
+        .navbar-brand, .nav-link { color: #fff !important; }
+        .nav-link:hover { color: var(--accent-color) !important; }
+        .btn-accent { background-color: var(--accent-color); color: var(--primary-color); font-weight: bold; }
+        .btn-accent:hover { background-color: #0de0bf; color: var(--primary-color); }
+        main { flex: 1; }
+        footer { background-color: var(--primary-color); color: #fff; padding: 40px 0; margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fa-solid fa-bolt text-info me-2"></i>Nexus Elektronik</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-outline-light position-relative" href="cart.html">
+                            <i class="fa-solid fa-cart-shopping"></i> Sepetim
+                            <span id="sepet-sayac" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <h1 class="fw-bold mb-4"><i class="fa-solid fa-cart-shopping me-2"></i>Alışveriş Sepetim</h1>
+        
+        <div class="row" id="sepet-icerik-alani">
+            <!-- Dinamik sepet içeriği -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Nexus Elektronik. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let indirimOrani = 0;
+        let sabitIndirim = 0;
+        let aktifKuponKodu = "";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            sepetSayfasiniGuncelle();
+        });
+
+        window.addEventListener("sepet-guncellendi", () => {
+            sepetSayfasiniGuncelle();
+        });
+
+        function sepetSayfasiniGuncelle() {
+            const alan = document.getElementById("sepet-icerik-alani");
+            const sepet = JSON.parse(localStorage.getItem('eticaret_sepet')) || [];
+
+            if (sepet.length === 0) {
+                indirimOrani = 0;
+                sabitIndirim = 0;
+                aktifKuponKodu = "";
+                alan.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <div class="mb-4"><i class="fa-solid fa-cart-arrow-down fa-4x text-muted"></i></div>
+                        <h3>Sepetiniz şu an boş</h3>
+                        <p class="text-muted">Alışverişe başlamak için binlerce teknolojik ürünü inceleyebilirsin.</p>
+                        <a href="index.html" class="btn btn-accent mt-3 px-4 py-2">Alışverişe Dön</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let araToplam = sepet.reduce((toplam, item) => toplam + (item.fiyat * item.adet), 0);
+            let indirimTutari = (araToplam * indirimOrani) + sabitIndirim;
+            if (indirimTutari > araToplam) indirimTutari = araToplam;
+            
+            let indirimliTutar = araToplam - indirimTutari;
+            let kargoUcreti = (indirimliTutar >= 1500 || indirimliTutar === 0) ? 0 : 75;
+            let kdv = indirimliTutar * 0.20;
+            let genelToplam = indirimliTutar + kargoUcreti + kdv;
+
+            let tabloHTML = `
+                <div class="col-lg-8 mb-4">
+                    <div class="card shadow-sm p-3">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Ürün</th>
+                                        <th>Fiyat</th>
+                                        <th style="width: 150px;">Adet</th>
+                                        <th>Toplam</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+            `;
+
+            sepet.forEach(item => {
+                tabloHTML += `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="${item.gorsel}" alt="${item.ad}" style="width: 60px; height: 60px; object-fit: cover;" class="rounded me-3">
+                                <div>
+                                    <h6 class="mb-0">${item.ad}</h6>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${item.fiyat.toLocaleString('tr-TR')} TL</td>
+                        <td>
+                            <div class="input-group input-group-sm">
+                                <button class="btn btn-outline-secondary" onclick="adetDegistir(${item.id}, -1); sepetSayfasiniGuncelle();">-</button>
+                                <input type="text" class="form-control text-center bg-white" value="${item.adet}" readonly>
+                                <button class="btn btn-outline-secondary" onclick="adetDegistir(${item.id}, 1); sepetSayfasiniGuncelle();">+</button>
+                            </div>
+                        </td>
+                        <td class="fw-bold">${(item.fiyat * item.adet).toLocaleString('tr-TR')} TL</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-danger" onclick="urunuSil(${item.id}); sepetSayfasiniGuncelle();"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tabloHTML += `
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between mt-3">
+                            <button class="btn btn-outline-danger btn-sm" onclick="sepetiTemizle(); sepetSayfasiniGuncelle();"><i class="fa-solid fa-trash-can me-1"></i> Sepeti Temizle</button>
+                            <a href="index.html" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-arrow-left me-1"></i> Alışverişe Devam Et</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            let ozetHTML = `
+                <div class="col-lg-4">
+                    <div class="card shadow-sm p-4">
+                        <h4 class="fw-bold mb-3">Sipariş Özeti</h4>
+                        
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">İndirim Kuponu</label>
+                            <div class="input-group">
+                                <input type="text" id="kupon-kodu" class="form-control form-control-sm" value="${aktifKuponKodu}" placeholder="Kupon Kodu (örn: OGRENCI20)">
+                                <button class="btn btn-dark btn-sm" onclick="kuponUygula()">Uygula</button>
+                            </div>
+                            <div id="kupon-mesaj" class="form-text ${aktifKuponKodu ? 'text-success' : ''}">
+                                ${aktifKuponKodu === 'OGRENCI20' ? '%20 indirim uygulandı!' : (aktifKuponKodu === 'HOSGELDIN100' ? '100 TL indirim uygulandı!' : '')}
+                            </div>
+                        </div>
+
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Ara Toplam:</span>
+                            <span class="fw-bold">${araToplam.toLocaleString('tr-TR')} TL</span>
+                        </div>
+                        ${indirimTutari > 0 ? `
+                        <div class="d-flex justify-content-between mb-2 text-success">
+                            <span>İndirim:</span>
+                            <span>-${indirimTutari.toLocaleString('tr-TR')} TL</span>
+                        </div>` : ''}
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Kargo:</span>
+                            <span>${kargoUcreti === 0 ? '<span class="text-success">Ücretsiz</span>' : kargoUcreti + ' TL'}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small text-muted">
+                            <span>KDV (%20):</span>
+                            <span>${kdv.toLocaleString('tr-TR', {maximumFractionDigits: 2})} TL</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <h5 class="fw-bold">Genel Toplam:</h5>
+                            <h5 class="text-success fw-bold">${genelToplam.toLocaleString('tr-TR', {maximumFractionDigits: 2})} TL</h5>
+                        </div>
+                        <a href="checkout.html" class="btn btn-accent w-100 py-2">Ödemeye Geç</a>
+                    </div>
+                </div>
+            `;
+
+            alan.innerHTML = tabloHTML + ozetHTML;
+        }
+
+        function kuponUygula() {
+            const kod = document.getElementById("kupon-kodu").value.trim().toUpperCase();
+            const mesajEl = document.getElementById("kupon-mesaj");
+
+            if (kod === "OGRENCI20") {
+                indirimOrani = 0.20;
+                sabitIndirim = 0;
+                aktifKuponKodu = kod;
+                sepetSayfasiniGuncelle();
+            } else if (kod === "HOSGELDIN100") {
+                indirimOrani = 0;
+                sabitIndirim = 100;
+                aktifKuponKodu = kod;
+                sepetSayfasiniGuncelle();
+            } else {
+                indirimOrani = 0;
+                sabitIndirim = 0;
+                aktifKuponKodu = "";
+                sepetSayfasiniGuncelle();
+                const yeniMesajEl = document.getElementById("kupon-mesaj");
+                if (yeniMesajEl) {
+                    yeniMesajEl.className = "form-text text-danger";
+                    yeniMesajEl.textContent = "Geçersiz kupon kodu!";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
