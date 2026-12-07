@@ -1,0 +1,36 @@
+========================================
+Tarih/Saat : 2026-12-07 14:06:50
+Soru       : Yarı zamanlı personelin mesai saatleri nedir?
+Kaynaklar  :
+  - Parça 1 (Puan: 0.6667): Yarı zamanlı personelin çalışma saatleri 09:00-13:00 arasındadır.
+  - Parça 2 (Puan: 0.5): Tam zamanlı personelin çalışma saatleri 08:30-17:30 arasındadır.
+  - Parça 3 (Puan: 0.1667): Aylık puantaj kayıtları her ayın son iş günü mesai bitimine kadar İK portalına yüklenmelidir.
+Cevap      : Yarı zamanlı personelin çalışma saatleri 09:00-13:00 arasındadır.
+========================================
+
+========================================
+Tarih/Saat : 2026-12-07 14:07:04
+Soru       : Çalışanlara yemek kartı veriliyor mu?
+Kaynaklar  :
+  - İlgili parça bulunamadı.
+Cevap      : Bu bilgi kurum belgesinde bulunmamaktadır.
+========================================
+
+========================================
+Tarih/Saat : 2026-12-07 14:09:15
+Soru       : Yarı zamanlı personelin mesai saatleri nedir?
+Kaynaklar  :
+  - Parça 1 (Puan: 0.6667): Yarı zamanlı personelin çalışma saatleri 09:00-13:00 arasındadır.
+  - Parça 2 (Puan: 0.5): Tam zamanlı personelin çalışma saatleri 08:30-17:30 arasındadır.
+  - Parça 3 (Puan: 0.1667): Aylık puantaj kayıtları her ayın son iş günü mesai bitimine kadar İK portalına yüklenmelidir.
+Cevap      : Yarı zamanlı personelin çalışma saatleri 09:00-13:00 arasındadır.
+========================================
+
+========================================
+Tarih/Saat : 2026-12-07 14:09:20
+Soru       : Çalışanlara yemek kartı veriliyor mu?
+Kaynaklar  :
+  - İlgili parça bulunamadı.
+Cevap      : Bu bilgi kurum belgesinde bulunmamaktadır.
+========================================
+
