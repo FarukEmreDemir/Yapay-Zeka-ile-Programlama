@@ -1,0 +1,95 @@
+======================================================================
+CALISTIRMA TARIH / SAAT : 2026-12-14 13:56:05
+HEDEF DOSYA           : hedef.py
+TEST OZETI            : 11 testin 11'i gecti, 0 basarisiz, 0 hata verdi.
+----------------------------------------------------------------------
+TEST CIKTISI:
+test_buyuk_degerler (test_uretilen.TestSiparisTutariHesapla.test_buyuk_degerler) ... ok
+test_gecersiz_indirim_orani (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_orani) ... ok
+test_hatali_girdi_adet (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_adet) ... ok
+test_hatali_girdi_negatif_ve_sifir_fiyat (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_negatif_ve_sifir_fiyat) ... ok
+test_normal_durum_kargo_haric (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_kargo_haric) ... ok
+test_normal_durum_ucretsiz_kargo (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_ucretsiz_kargo) ... ok
+test_ondalikli_degerler (test_uretilen.TestSiparisTutariHesapla.test_ondalikli_degerler) ... ok
+test_sinir_deger_esik_alti_ustu (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_esik_alti_ustu) ... ok
+test_sinir_deger_indirim_yok (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_indirim_yok) ... ok
+test_sinir_deger_tam_indirim (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_tam_indirim) ... ok
+test_tip_hatalari (test_uretilen.TestSiparisTutariHesapla.test_tip_hatalari) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
+----------------------------------------------------------------------
+YAPAY ZEKA HATA ANALIZI:
+Tum testler basarili oldugu icin ek hata analizi gerekmedi.
+======================================================================
+
+======================================================================
+CALISTIRMA TARIH / SAAT : 2026-12-14 14:02:35
+HEDEF DOSYA           : hedef.py
+TEST OZETI            : 13 testin 12'i gecti, 1 basarisiz, 0 hata verdi.
+----------------------------------------------------------------------
+TEST CIKTISI:
+test_buyuk_degerler (test_uretilen.TestSiparisTutariHesapla.test_buyuk_degerler) ... ok
+test_gecersiz_indirim_orani_dusuk (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_orani_dusuk) ... ok
+test_gecersiz_indirim_orani_yuksek (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_orani_yuksek) ... ok
+test_hatali_girdi_negatif_adet (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_negatif_adet) ... ok
+test_hatali_girdi_negatif_fiyat (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_negatif_fiyat) ... ok
+test_hatali_girdi_sifir_adet (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_sifir_adet) ... ok
+test_normal_durum_kargo_dahil (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_kargo_dahil) ... ok
+test_normal_durum_kargo_haric (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_kargo_haric) ... ok
+test_ondalikli_degerler (test_uretilen.TestSiparisTutariHesapla.test_ondalikli_degerler) ... FAIL
+test_sinir_deger_indirim_yok (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_indirim_yok) ... ok
+test_sinir_deger_kargo_esigi_altinda (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_kargo_esigi_altinda) ... ok
+test_sinir_deger_kargo_esiginda (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_kargo_esiginda) ... ok
+test_sinir_deger_tam_indirim (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_tam_indirim) ... ok
+
+======================================================================
+FAIL: test_ondalikli_degerler (test_uretilen.TestSiparisTutariHesapla.test_ondalikli_degerler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Marmara\Desktop\FED\AI_Test_Projesi\test_uretilen.py", line 52, in test_ondalikli_degerler
+    self.assertEqual(sonuc, 309.74)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 309.72 != 309.74
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.006s
+
+FAILED (failures=1)
+----------------------------------------------------------------------
+YAPAY ZEKA HATA ANALIZI:
+Yapay zeka hata analizi sirasinda API hatasi olustu: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+======================================================================
+
+======================================================================
+CALISTIRMA TARIH / SAAT : 2026-12-14 14:03:41
+HEDEF DOSYA           : hedef.py
+TEST OZETI            : 14 testin 14'i gecti, 0 basarisiz, 0 hata verdi.
+----------------------------------------------------------------------
+TEST CIKTISI:
+test_buyuk_degerler (test_uretilen.TestSiparisTutariHesapla.test_buyuk_degerler) ... ok
+test_gecersiz_indirim_orani_fazla (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_orani_fazla) ... ok
+test_gecersiz_indirim_orani_negatif (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_orani_negatif) ... ok
+test_hatali_girdi_negatif_adet (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_negatif_adet) ... ok
+test_hatali_girdi_negatif_fiyat (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_negatif_fiyat) ... ok
+test_hatali_girdi_sifir_adet (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_sifir_adet) ... ok
+test_hatali_girdi_sifir_fiyat (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_sifir_fiyat) ... ok
+test_normal_durum_kargo_dahil (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_kargo_dahil) ... ok
+test_normal_durum_kargo_haric (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_kargo_haric) ... ok
+test_ondalikli_degerler (test_uretilen.TestSiparisTutariHesapla.test_ondalikli_degerler) ... ok
+test_sinir_deger_indirim_yok (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_indirim_yok) ... ok
+test_sinir_deger_kargo_esigi_alti (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_kargo_esigi_alti) ... ok
+test_sinir_deger_kargo_esigi_tam (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_kargo_esigi_tam) ... ok
+test_sinir_deger_tam_indirim (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_tam_indirim) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.001s
+
+OK
+----------------------------------------------------------------------
+YAPAY ZEKA HATA ANALIZI:
+Tum testler basarili oldugu icin ek hata analizi gerekmedi.
+======================================================================
+
